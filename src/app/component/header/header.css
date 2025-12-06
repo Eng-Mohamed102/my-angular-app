@@ -1,0 +1,162 @@
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --dark-bg: #1e293b;
+  --darker-bg: #0f172a;
+  --text-light: #cbd5e0;
+  --text-muted: #94a3b8;
+}
+
+/* Navbar Styles */
+.ecommerce-navbar {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 0.8rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-brand {
+  font-size: 1.9rem;
+  font-weight: 800;
+  background: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-brand i {
+  font-size: 2rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 500;
+  padding: 0.6rem 1rem !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  margin: 0 4px;
+}
+
+/* الـ Active اللي واقف عليه */
+.nav-link.active {
+  background: rgba(102, 126, 234, 0.15);
+  color: #667eea !important;
+  transform: translateY(-2px);
+  border-bottom: 2px solid;
+}
+
+/* الـ Hover */
+.nav-link:hover {
+  background: rgba(102, 126, 234, 0.15);
+  color: #667eea !important;
+  transform: translateY(-2px);
+}
+
+/* الخط اللي تحت */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 70%;
+}
+
+/* إزالة الخط من تحت الـ active عشان عنده background */
+.nav-link.active::after {
+  display: none;
+}
+
+/* Icons in navbar */
+.navbar-icons .btn {
+  color: white;
+  font-size: 1.3rem;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar-icons .btn:hover {
+  color: #667eea;
+  transform: translateY(-3px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 0.7rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Search Bar */
+.search-form {
+  max-width: 400px;
+}
+
+.search-form .form-control {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 50px 0 0 50px;
+  padding-left: 1.5rem;
+}
+
+.search-form .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.search-form .btn {
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: 0 50px 50px 0;
+  padding: 0 1.5rem;
+}
+
+/* Mobile Menu Toggle */
+.navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 10px;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23cbd5e0' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .search-form {
+    max-width: 100%;
+    margin: 1rem 0;
+  }
+  .navbar-icons {
+    margin-top: 1rem;
+  }
+}

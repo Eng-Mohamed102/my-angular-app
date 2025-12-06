@@ -1,0 +1,45 @@
+<div class="container">
+  <p>Search</p>
+  <form class="d-flex">
+    <input
+      [(ngModel)]="FilterByNameinparent"
+      [ngModelOptions]="{ standalone: true }"
+      class="form-control"
+      type="text"
+      placeholder="Search for products..."
+      aria-label="Search"
+    />
+    <button class="btn btn-primary" type="submit">
+      <i class="bi bi-search"></i>
+    </button>
+  </form>
+</div>
+
+<app-prodects
+  (productEvent)="addToCartInParent($event)"
+  [FilterByName]="FilterByNameinparent"
+></app-prodects>
+
+<div class="container">
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>name</th>
+
+        <th>price</th>
+
+        <th>quantity</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (i of prdListAarr ; track i.id) {
+      <tr>
+        <td>{{ i.productName }}</td>
+        <td>{{ i.productPrice }}</td>
+        <td>{{ i.productQuantity }}</td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+</div>

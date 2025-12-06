@@ -1,0 +1,66 @@
+<nav class="ecommerce-navbar navbar navbar-expand-lg">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand" href="#">
+      <i class="bi bi-shop"></i> Ecommerce
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Search Bar -->
+      <!-- <div class="mx-auto search-form">
+        <form class="d-flex">
+          <input class="form-control" type="search" placeholder="Search for products..." aria-label="Search">
+          <button class="btn btn-primary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div> -->
+
+      <!-- Nav Links -->
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+      <li class="nav-item active">
+        <a class="nav-link" routerLink="/home" routerLinkActive="active" >Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/products" routerLinkActive="active" >Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/Offers" routerLinkActive="active" >Offers</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/Categories" routerLinkActive="active" >Categories</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/About-us" routerLinkActive="active">About Us</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " [hidden]="isUserLogged" routerLinkActive="active">login</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link " [hidden]="!isUserLogged" routerLinkActive="active">logout</a>
+      </li>
+      </ul>
+
+
+      <!-- Icons -->
+      <div class="navbar-icons d-flex gap-3 ms-lg-4">
+        <a href="#" class="btn position-relative">
+          <i class="bi bi-heart"></i>
+          <span class="cart-badge">3</span>
+        </a>
+        <a href="#" class="btn position-relative">
+          <i class="bi bi-cart3"></i>
+          <span class="cart-badge">5</span>
+        </a>
+        <a href="/signup" class="btn">
+          <i class="bi bi-person-circle"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

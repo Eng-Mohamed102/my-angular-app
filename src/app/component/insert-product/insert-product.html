@@ -1,0 +1,231 @@
+<!-- insert-product.component.html -->
+<div class="insert-product-page">
+  <!-- Background Elements -->
+  <div class="bg-element bg-element-1"></div>
+  <div class="bg-element bg-element-2"></div>
+  <div class="bg-element bg-element-3"></div>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-md-10">
+        <div class="product-form-card">
+          <!-- Header -->
+          <div class="form-header">
+            <div class="header-icon">
+              <i class="bi bi-plus-circle"></i>
+            </div>
+            <h2 class="form-title">Add New Product</h2>
+            <p class="form-subtitle">Fill in the details to add a new product</p>
+          </div>
+
+          <!-- Form -->
+          <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <div class="row g-4">
+              <!-- Product Name -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="productName">
+                    <i class="bi bi-tag"></i>
+                    Product Name
+                  </label>
+                  <input
+                    type="text"
+                    id="productName"
+                    formControlName="productName"
+                    class="form-input"
+                    placeholder="Enter product name"
+                    [class.is-invalid]="formControls['productName'].invalid && formControls['productName'].touched"
+                    [class.is-valid]="formControls['productName'].valid && formControls['productName'].touched"
+                  />
+                  @if (formControls['productName'].invalid && formControls['productName'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      @if (formControls['productName'].errors?.['required']) {
+                        Product name is required
+                      } @else if (formControls['productName'].errors?.['minlength']) {
+                        Product name must be at least 3 characters
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="categoryId">
+                    <i class="bi bi-grid"></i>
+                    Category
+                  </label>
+                  <select
+                    id="categoryId"
+                    formControlName="categoryId"
+                    class="form-input form-select"
+                    [class.is-invalid]="formControls['categoryId'].invalid && formControls['categoryId'].touched"
+                    [class.is-valid]="formControls['categoryId'].valid && formControls['categoryId'].touched"
+                  >
+                    <option value="" disabled selected>Select a category</option>
+                    @for (category of categories; track category.id) {
+                      <option [value]="category.id">{{ category.categoryName }}</option>
+                    }
+                  </select>
+                  @if (formControls['categoryId'].invalid && formControls['categoryId'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      Please select a category
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Price -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="productPrice">
+                    <i class="bi bi-currency-dollar"></i>
+                    Price
+                  </label>
+                  <input
+                    type="number"
+                    id="productPrice"
+                    formControlName="productPrice"
+                    class="form-input"
+                    placeholder="0.00"
+                    step="0.01"
+                    [class.is-invalid]="formControls['productPrice'].invalid && formControls['productPrice'].touched"
+                    [class.is-valid]="formControls['productPrice'].valid && formControls['productPrice'].touched"
+                  />
+                  @if (formControls['productPrice'].invalid && formControls['productPrice'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      @if (formControls['productPrice'].errors?.['required']) {
+                        Price is required
+                      } @else if (formControls['productPrice'].errors?.['min']) {
+                        Price must be greater than 0
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Quantity -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="productQuantity">
+                    <i class="bi bi-box"></i>
+                    Quantity
+                  </label>
+                  <input
+                    type="number"
+                    id="productQuantity"
+                    formControlName="productQuantity"
+                    class="form-input"
+                    placeholder="0"
+                    [class.is-invalid]="formControls['productQuantity'].invalid && formControls['productQuantity'].touched"
+                    [class.is-valid]="formControls['productQuantity'].valid && formControls['productQuantity'].touched"
+                  />
+                  @if (formControls['productQuantity'].invalid && formControls['productQuantity'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      @if (formControls['productQuantity'].errors?.['required']) {
+                        Quantity is required
+                      } @else if (formControls['productQuantity'].errors?.['min']) {
+                        Quantity must be greater than or equal to 0
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Image URL -->
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="productImgUrl">
+                    <i class="bi bi-image"></i>
+                    Image URL
+                  </label>
+                  <input
+                    type="text"
+                    id="productImgUrl"
+                    formControlName="productImgUrl"
+                    class="form-input"
+                    placeholder="https://example.com/image.jpg"
+                    [class.is-invalid]="formControls['productImgUrl'].invalid && formControls['productImgUrl'].touched"
+                    [class.is-valid]="formControls['productImgUrl'].valid && formControls['productImgUrl'].touched"
+                  />
+                  @if (formControls['productImgUrl'].invalid && formControls['productImgUrl'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      Image URL is required
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="productDescription">
+                    <i class="bi bi-text-paragraph"></i>
+                    Description
+                  </label>
+                  <textarea
+                    id="productDescription"
+                    formControlName="productDescription"
+                    class="form-input form-textarea"
+                    rows="4"
+                    placeholder="Enter product description"
+                    [class.is-invalid]="formControls['productDescription'].invalid && formControls['productDescription'].touched"
+                    [class.is-valid]="formControls['productDescription'].valid && formControls['productDescription'].touched"
+                  ></textarea>
+                  @if (formControls['productDescription'].invalid && formControls['productDescription'].touched) {
+                    <div class="error-message">
+                      <i class="bi bi-exclamation-circle"></i>
+                      @if (formControls['productDescription'].errors?.['required']) {
+                        Description is required
+                      } @else if (formControls['productDescription'].errors?.['minlength']) {
+                        Description must be at least 10 characters
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="col-12">
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="btn-cancel"
+                    (click)="onCancel()"
+                  >
+                    <i class="bi bi-x-circle"></i>
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    class="btn-submit"
+                    [disabled]="productForm.invalid || isSubmitting"
+                  >
+                    @if (isSubmitting) {
+                      <span class="spinner-border spinner-border-sm me-2"></span>
+                      Adding...
+                    } @else {
+                      <i class="bi bi-check-circle"></i>
+                      Add Product
+                    }
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Dots -->
+  <div class="floating-dot dot-1"></div>
+  <div class="floating-dot dot-2"></div>
+  <div class="floating-dot dot-3"></div>
+</div>

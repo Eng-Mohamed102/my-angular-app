@@ -1,0 +1,138 @@
+<div class="container py-5">
+  <div class="row g-4">
+    <h2>{{ date | date : 'medium' }}</h2>
+    <p>{{ '1234567890123456' | creditCard }}</p>
+    <div class="add-product-wrapper">
+  <button class="btn add-product-btn" [routerLink]="['/insertproduct']">
+    <i class="bi bi-plus-circle"></i>
+    Add Product
+  </button>
+</div>
+
+    @for (item of productsAfterSearch; track item.id) {
+    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
+      <div appProductCard class="product-card">
+        @if (item.productQuantity === 0) {
+        <div class="badge-out">Out of stock</div>
+        } @else if (item.productQuantity <= 5) {
+        <div class="badge-limited">Only {{ item.productQuantity }} pieces left!</div>
+        }
+
+        <div class="product-img-wrapper">
+          <img
+            src="{{ item.productImgUrl }}"
+            class="product-img"
+            [alt]="item.productName"
+            loading="lazy"
+          />
+
+          <div class="product-overlay">
+            <button class="btn-icon" title="Add to favorites">
+              <i class="bi bi-heart"></i>
+            </button>
+            <button class="btn-icon" title="Quick preview">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- جسم الكارت -->
+        <!-- <a href="#" class="text-decoration-none"
+    ngClass -->
+        <!-- [ngClass]="{
+      'text-yellow': item.productQuantity == 1,
+      'text-default': item.productQuantity > 1,
+      'text-red': item.productQuantity == 0
+    }" -->
+
+        <!-- class binding -->
+        <!-- [class.text-red]="item.productQuantity === 0"
+    [class.text-yellow]="item.productQuantity > 0 && item.productQuantity <= 5"
+    [class.text-default]="item.productQuantity > 5" -->
+
+        <!-- ngStyle -->
+        <!-- [ngStyle]="{
+      color: item.productQuantity === 0 ? '#red' :
+            (item.productQuantity <= 5 ? '#yellow' : '#white')
+    }" -->
+        <div class="product-body">
+          <h3 class="product-title">
+            <a
+              [style.color]="
+                item.productQuantity === 0 ? 'red' : item.productQuantity <= 5 ? 'yellow' : 'white'
+              "
+              href="#"
+              class="text-decoration-none"
+              >{{ item.productName }}</a
+            >
+          </h3>
+
+          <div class="product-price">
+            <span class="price">{{ item.productPrice | currency : 'USD' }}</span>
+          </div>
+
+          <div class="product-quantity">
+            <span class="quantity">{{ item.productQuantity }}</span>
+          </div>
+
+          <!-- حالة المخزون -->
+          <div class="stock-status mb-3">
+            @switch (true) { @case (item.productQuantity === 0) {
+            <span class="text-danger fw-bold">unavailable</span>
+            } @case (item.productQuantity <= 5) {
+            <span class="text-warning fw-bold">Limited quantity</span>
+            } @default {
+            <span class="text-success fw-bold">Available in stock</span>
+            } }
+          </div>
+
+          <div class="quantity-add-cart">
+            <div class="quantity-input-wrapper">
+              <button type="button" class="btn-quantity" (click)="decreaseQty(qtyRef, item)">
+                <i class="bi bi-dash"></i>
+              </button>
+
+              <input
+                type="number"
+                class="quantity-input"
+                #qtyRef
+                [value]="1"
+                min="1"
+                [max]="item.productQuantity"
+                (input)="onQtyChange(qtyRef, item)"
+              />
+
+              <button type="button" class="btn-quantity" (click)="increaseQty(qtyRef, item)">
+                <i class="bi bi-plus"></i>
+              </button>
+            </div>
+
+            <!-- Buttons Container -->
+            <div class="buttons-container">
+              <button
+                (click)="addToCartINChild(item)"
+                class="btn-add-cart"
+                [disabled]="item.productQuantity === 0"
+              >
+                @if (item.productQuantity === 0) { Out of stock } @else {
+                <i class="bi bi-cart-plus me-2"></i>
+                add to cart }
+              </button>
+
+              <button [routerLink]="['/products/', item.id]" class="btn-show">
+                <i class="bi bi-eye"></i>
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    } @empty {
+    <div class="col-12 text-center py-5">
+      <i class="bi bi-basket2 display-1 text-muted opacity-50"></i>
+      <h3 class="mt-4 text-muted">There are no products currently available.</h3>
+    </div>
+    }
+  </div>
+</div>
